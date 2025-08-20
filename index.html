@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mouse event</title>
+    <style>
+      div {
+        width: 50px;
+        height: 50px;
+        background-color: red;
+        border-radius: 50%;
+        position: absolute;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      let body = document.querySelector("body");
+      let colors = [
+        "red",
+        "yellow",
+        "orange",
+        "green",
+        "blue",
+        "purple",
+        "pink",
+        "brown",
+        "lime",
+        "navy",
+        "cyan",
+        "teal",
+      ];
+      let num = 0;
+      window.addEventListener("click", (e) => {
+        if (num > colors.length - 1) {
+          num = 0;
+        }
+        let x = e.clientX;
+        let y = e.clientY;
+        let ball = document.createElement("div");
+        body.appendChild(ball);
+        ball.style.left = `${x}px`;
+        ball.style.top = `${y}px`;
+        ball.style.backgroundColor = colors[num];
+        num++;
+      });
+    </script>
+  </body>
+</html>
